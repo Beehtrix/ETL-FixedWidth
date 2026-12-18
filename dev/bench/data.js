@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797634776670,
+  "lastUpdate": 1797636797893,
   "repoUrl": "https://github.com/Chris-Wolfgang/ETL-FixedWidth",
   "entries": {
     "BenchmarkDotNet": [
@@ -16392,6 +16392,222 @@ window.BENCHMARK_DATA = {
             "value": 314260758.8333333,
             "unit": "ns",
             "range": "± 7175772.849974094"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "210299580+Chris-Wolfgang@users.noreply.github.com",
+            "name": "Chris Wolfgang",
+            "username": "Chris-Wolfgang"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "c32ada094a6aa62e64924c02009ff0982af87384",
+          "message": "docs: correct docs, examples and comments that drifted from the code (#843)\n\n- Examples: CustomParsersConverters and ErrorHandling sample rows padded to\n  their layout widths, so they run to the end and show what they describe;\n  ErrorHandling prints CurrentRejectedItemCount for malformed skips.\n- README / getting-started / BinaryRecords: the EBCDIC binary extractor\n  snippet uses the options record (the (Stream, Encoding) ctor does not exist).\n- Multi-record and DataReader snippets own the FileStream they open.\n- README: net11.0 in Supported Frameworks, PR badge reads push runs on main.\n- WORKFLOW_SECURITY.md rewritten for pull_request + protected-files guard.\n- RELEASE-WORKFLOW-SETUP.md: current required checks and release job graph;\n  DOCFX-VERSION-PICKER.md: the latest-alias rule as the script implements it.\n- Guide pages and example comments corrected (span parsing TFMs, generated\n  accessors, over-long lines, ReportingInterval type, default parser,\n  HeaderLineCount, RoundTrip description).\n- XML docs: loader CurrentLineNumber timing, transformer null-check comment,\n  ADR-0009 qualified as ETL-Abstractions'; copilot-instructions TFMs and\n  test-name convention; dependabot.yml runner comment.\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-18T18:27:42-05:00",
+          "tree_id": "74b604d873aab427e49c826ddd7196cfc0fb8337",
+          "url": "https://github.com/Chris-Wolfgang/ETL-FixedWidth/commit/c32ada094a6aa62e64924c02009ff0982af87384"
+        },
+        "date": 1797636794028,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "Wolfgang.Etl.FixedWidth.Benchmarks.DateTimeBenchmarks.Extract_Memory(RecordCount: 10000)",
+            "value": 3191747.79296875,
+            "unit": "ns",
+            "range": "± 36963.04006851333"
+          },
+          {
+            "name": "Wolfgang.Etl.FixedWidth.Benchmarks.DateTimeBenchmarks.Load_Memory(RecordCount: 10000)",
+            "value": 2630950.8333333335,
+            "unit": "ns",
+            "range": "± 20939.66084486588"
+          },
+          {
+            "name": "Wolfgang.Etl.FixedWidth.Benchmarks.ExtractorBenchmarks.Memory_TextReader(RecordCount: 1000)",
+            "value": 287840.2932942708,
+            "unit": "ns",
+            "range": "± 7765.841874666898"
+          },
+          {
+            "name": "Wolfgang.Etl.FixedWidth.Benchmarks.ExtractorBenchmarks.Memory_Stream(RecordCount: 1000)",
+            "value": 388233.0110677083,
+            "unit": "ns",
+            "range": "± 8687.977332712953"
+          },
+          {
+            "name": "Wolfgang.Etl.FixedWidth.Benchmarks.ExtractorBenchmarks.File_TextReader_1KB(RecordCount: 1000)",
+            "value": 319244.50699869794,
+            "unit": "ns",
+            "range": "± 2171.2108281264827"
+          },
+          {
+            "name": "Wolfgang.Etl.FixedWidth.Benchmarks.ExtractorBenchmarks.File_Stream_64KB(RecordCount: 1000)",
+            "value": 408699.19417317706,
+            "unit": "ns",
+            "range": "± 14077.001485869661"
+          },
+          {
+            "name": "Wolfgang.Etl.FixedWidth.Benchmarks.ExtractorBenchmarks.Memory_TextReader(RecordCount: 10000)",
+            "value": 2917783.0026041665,
+            "unit": "ns",
+            "range": "± 39425.748757587084"
+          },
+          {
+            "name": "Wolfgang.Etl.FixedWidth.Benchmarks.ExtractorBenchmarks.Memory_Stream(RecordCount: 10000)",
+            "value": 2980779.7565104165,
+            "unit": "ns",
+            "range": "± 36907.853007125756"
+          },
+          {
+            "name": "Wolfgang.Etl.FixedWidth.Benchmarks.ExtractorBenchmarks.File_TextReader_1KB(RecordCount: 10000)",
+            "value": 3053746.3567708335,
+            "unit": "ns",
+            "range": "± 29025.504801811887"
+          },
+          {
+            "name": "Wolfgang.Etl.FixedWidth.Benchmarks.ExtractorBenchmarks.File_Stream_64KB(RecordCount: 10000)",
+            "value": 2985006.9765625,
+            "unit": "ns",
+            "range": "± 33760.306194578116"
+          },
+          {
+            "name": "Wolfgang.Etl.FixedWidth.Benchmarks.ExtractorBenchmarks.Memory_TextReader(RecordCount: 100000)",
+            "value": 29541052.489583332,
+            "unit": "ns",
+            "range": "± 241750.07425460243"
+          },
+          {
+            "name": "Wolfgang.Etl.FixedWidth.Benchmarks.ExtractorBenchmarks.Memory_Stream(RecordCount: 100000)",
+            "value": 28737841.78125,
+            "unit": "ns",
+            "range": "± 301111.7226918087"
+          },
+          {
+            "name": "Wolfgang.Etl.FixedWidth.Benchmarks.ExtractorBenchmarks.File_TextReader_1KB(RecordCount: 100000)",
+            "value": 31506986.155555557,
+            "unit": "ns",
+            "range": "± 466596.53027993237"
+          },
+          {
+            "name": "Wolfgang.Etl.FixedWidth.Benchmarks.ExtractorBenchmarks.File_Stream_64KB(RecordCount: 100000)",
+            "value": 29470726.416666668,
+            "unit": "ns",
+            "range": "± 336701.57732065953"
+          },
+          {
+            "name": "Wolfgang.Etl.FixedWidth.Benchmarks.LoaderBenchmarks.Memory_TextWriter(RecordCount: 1000)",
+            "value": 208667.99243164062,
+            "unit": "ns",
+            "range": "± 1117.5013820346292"
+          },
+          {
+            "name": "Wolfgang.Etl.FixedWidth.Benchmarks.LoaderBenchmarks.Memory_Stream(RecordCount: 1000)",
+            "value": 317907.51448567706,
+            "unit": "ns",
+            "range": "± 2160.1504505670014"
+          },
+          {
+            "name": "Wolfgang.Etl.FixedWidth.Benchmarks.LoaderBenchmarks.File_TextWriter_1KB(RecordCount: 1000)",
+            "value": 436955.4322916667,
+            "unit": "ns",
+            "range": "± 5603.354805120722"
+          },
+          {
+            "name": "Wolfgang.Etl.FixedWidth.Benchmarks.LoaderBenchmarks.File_Stream_64KB(RecordCount: 1000)",
+            "value": 412622.7975260417,
+            "unit": "ns",
+            "range": "± 896.1896858013536"
+          },
+          {
+            "name": "Wolfgang.Etl.FixedWidth.Benchmarks.LoaderBenchmarks.Memory_TextWriter(RecordCount: 10000)",
+            "value": 3103449.984375,
+            "unit": "ns",
+            "range": "± 127625.65989785892"
+          },
+          {
+            "name": "Wolfgang.Etl.FixedWidth.Benchmarks.LoaderBenchmarks.Memory_Stream(RecordCount: 10000)",
+            "value": 2506965.4830729165,
+            "unit": "ns",
+            "range": "± 23920.3306319438"
+          },
+          {
+            "name": "Wolfgang.Etl.FixedWidth.Benchmarks.LoaderBenchmarks.File_TextWriter_1KB(RecordCount: 10000)",
+            "value": 3620546.3502604165,
+            "unit": "ns",
+            "range": "± 85554.54304177225"
+          },
+          {
+            "name": "Wolfgang.Etl.FixedWidth.Benchmarks.LoaderBenchmarks.File_Stream_64KB(RecordCount: 10000)",
+            "value": 2688593.12890625,
+            "unit": "ns",
+            "range": "± 91715.76902822095"
+          },
+          {
+            "name": "Wolfgang.Etl.FixedWidth.Benchmarks.LoaderBenchmarks.Memory_TextWriter(RecordCount: 100000)",
+            "value": 24223555.96875,
+            "unit": "ns",
+            "range": "± 407286.6400610769"
+          },
+          {
+            "name": "Wolfgang.Etl.FixedWidth.Benchmarks.LoaderBenchmarks.Memory_Stream(RecordCount: 100000)",
+            "value": 24187434.208333332,
+            "unit": "ns",
+            "range": "± 417670.2340506797"
+          },
+          {
+            "name": "Wolfgang.Etl.FixedWidth.Benchmarks.LoaderBenchmarks.File_TextWriter_1KB(RecordCount: 100000)",
+            "value": 34126758.854166664,
+            "unit": "ns",
+            "range": "± 1174835.5804377086"
+          },
+          {
+            "name": "Wolfgang.Etl.FixedWidth.Benchmarks.LoaderBenchmarks.File_Stream_64KB(RecordCount: 100000)",
+            "value": 24168258.8125,
+            "unit": "ns",
+            "range": "± 193414.52235929348"
+          },
+          {
+            "name": "Wolfgang.Etl.FixedWidth.Benchmarks.PeakMemoryBenchmarks.Extract_PeakMemory(RecordCount: 0)",
+            "value": 352585.5716145833,
+            "unit": "ns",
+            "range": "± 3322.249243934406"
+          },
+          {
+            "name": "Wolfgang.Etl.FixedWidth.Benchmarks.PeakMemoryBenchmarks.Extract_PeakMemory(RecordCount: 1)",
+            "value": 367684.59749348956,
+            "unit": "ns",
+            "range": "± 8895.87802404842"
+          },
+          {
+            "name": "Wolfgang.Etl.FixedWidth.Benchmarks.PeakMemoryBenchmarks.Extract_PeakMemory(RecordCount: 1000)",
+            "value": 756343.0849609375,
+            "unit": "ns",
+            "range": "± 4524.684968023661"
+          },
+          {
+            "name": "Wolfgang.Etl.FixedWidth.Benchmarks.PeakMemoryBenchmarks.Extract_PeakMemory(RecordCount: 10000)",
+            "value": 3323716.8606770835,
+            "unit": "ns",
+            "range": "± 27652.414544833275"
+          },
+          {
+            "name": "Wolfgang.Etl.FixedWidth.Benchmarks.PeakMemoryBenchmarks.Extract_PeakMemory(RecordCount: 100000)",
+            "value": 29935551.447916668,
+            "unit": "ns",
+            "range": "± 423457.19942328345"
+          },
+          {
+            "name": "Wolfgang.Etl.FixedWidth.Benchmarks.PeakMemoryBenchmarks.Extract_PeakMemory(RecordCount: 1000000)",
+            "value": 286660305.8333333,
+            "unit": "ns",
+            "range": "± 997951.1245058965"
           }
         ]
       }
