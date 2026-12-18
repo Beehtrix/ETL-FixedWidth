@@ -241,6 +241,7 @@ public sealed class ResourceLifecycleRegressionTests : IDisposable
 
 
 
+    [ExcludeFromCodeCoverage] // test POCO
     private sealed record Scored
     {
         [FixedWidthField(0, 3)]
