@@ -167,6 +167,49 @@ public sealed class ConcurrencyStressTests
 
 
     [Fact]
+    public async Task Dispose_during_enumeration_of_a_Stream_built_extractor_never_corrupts_yielded_records()
+    {
+        // The Stream constructor is the one where Dispose does real work mid-read: the extractor
+        // owns its internal StreamReader and disposes it while the worker may be inside ReadLine.
+        // (The TextReader variant above never closes the caller's reader.) Records already yielded
+        // must be correct and the enumeration must end with completion or a disposal-related
+        // exception, never a torn record or an unrelated failure.
+        var bytes = System.Text.Encoding.ASCII.GetBytes
+        (
+            Content(Enumerable.Range(0, 500).Select(i => ($"S{i:D6}", "Z", i % 90)).ToArray())
+        );
+
+        await RunFanoutAsync(async () =>
+        {
+            var extractor = new FixedWidthExtractor<PersonRecord>(new MemoryStream(bytes));
+            var seen = 0;
+
+            var exception = await Record.ExceptionAsync(async () =>
+            {
+                await foreach (var r in extractor.ExtractAsync(CancellationToken.None).ConfigureAwait(false))
+                {
+                    Assert.False(string.IsNullOrEmpty(r.FirstName));
+                    if (++seen == 10)
+                    {
+#pragma warning disable CS4014 // fire-and-forget dispose to race the enumerator
+                        Task.Run(() => extractor.Dispose());
+#pragma warning restore CS4014
+                    }
+                }
+            }).ConfigureAwait(false);
+
+            extractor.Dispose();
+
+            Assert.True
+            (
+                exception is null or ObjectDisposedException or InvalidOperationException,
+                $"Unexpected outcome when disposing a Stream-built extractor during enumeration: {exception}"
+            );
+        });
+    }
+
+
+    [Fact]
     public async Task Cancellation_from_another_thread_stops_enumeration_cleanly()
     {
         var content = Content(Enumerable.Range(0, 1000).Select(i => ($"C{i:D6}", "Y", i % 90)).ToArray());
