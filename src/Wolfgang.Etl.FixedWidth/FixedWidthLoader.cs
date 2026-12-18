@@ -667,7 +667,11 @@ public class FixedWidthLoader<[DynamicallyAccessedMembers(TrimmedMembers.Record)
     /// </param>
     protected override void Dispose(bool disposing)
     {
-        if (disposing && _ownsWriter)
+        // In dry-run mode the owned writer is not disposed: StreamWriter.Dispose flushes, and the
+        // first flush emits the encoding's preamble (a UTF-8 BOM by default) into the caller's
+        // stream, which the dry-run contract forbids. The writer holds no handle of its own
+        // (leaveOpen: true), so leaving it to the GC releases nothing the caller needs.
+        if (disposing && _ownsWriter && !IsDryRun)
         {
             _writer.Dispose();
         }
