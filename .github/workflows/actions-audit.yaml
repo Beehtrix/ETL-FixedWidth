@@ -97,14 +97,14 @@ jobs:
         # not granted), so the upload would fail after a successful scan. Skip it there; the
         # scan step above still gates the job.
         if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           sarif_file: zizmor.sarif
 
       - name: Gate on high-severity findings
         # zizmor maps High severity to SARIF level=error; medium and below
         # upload as warning/note for the Security tab but do not block. A
-        # finding that is deliberate (e.g. pr.yaml's pull_request_target) is
+        # finding that is deliberate (e.g. protected-files.yaml's pull_request_target) is
         # accepted with an inline `# zizmor: ignore[rule]` next to the flagged
         # key — do NOT use a .zizmor.yml at the repo root: zizmor only reads
         # .github/zizmor.yml, so a root file is silently ignored.
