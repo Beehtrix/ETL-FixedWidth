@@ -218,21 +218,40 @@ public sealed class ConcurrencyStressTests
         {
             using var cts = new CancellationTokenSource();
             using var extractor = new FixedWidthExtractor<PersonRecord>(new StringReader(content));
+            var started = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
             var seen = 0;
 
-            // The extractor checks the token before every record, so cancelling after
-            // the fifth record always ends the enumeration with OperationCanceledException.
-            await Assert.ThrowsAnyAsync<OperationCanceledException>(async () =>
+            // The cancel runs on a separate pool thread while the consumer keeps reading, so the
+            // token flips at an arbitrary point between (or during) record reads rather than on
+            // the consumer's own continuation.
+            var canceller = Task.Run(async () =>
+            {
+                await started.Task.ConfigureAwait(false);
+                cts.Cancel();
+            });
+
+            var exception = await Record.ExceptionAsync(async () =>
             {
                 await foreach (var r in extractor.ExtractAsync(cts.Token).ConfigureAwait(false))
                 {
-                    Assert.False(string.IsNullOrEmpty(r.FirstName));
+                    // Records stay whole and in order up to the point the cancel lands.
+                    Assert.Equal($"C{seen:D6}", r.FirstName);
                     if (++seen == 5)
                     {
-                        cts.Cancel();
+                        started.TrySetResult(true);
                     }
                 }
             }).ConfigureAwait(false);
+
+            await canceller.ConfigureAwait(false);
+
+            // The cancel can land after the last record on a fast consumer; then the run
+            // completes with every record. Otherwise it must stop with OperationCanceledException.
+            Assert.True
+            (
+                exception is OperationCanceledException || (exception is null && seen == 1000),
+                $"Unexpected outcome after a cross-thread cancel (seen {seen}): {exception}"
+            );
         });
     }
 
