@@ -250,7 +250,9 @@ public class DocExampleApiReferenceTests
     {
         var offenders = ObsoleteSetterInitializers("using var extractor = new FixedWidthExtractor<Record>(stream) { MaximumItemCount = 10, TrackByteOffset = true };");
 
-        Assert.Equal(new[] { "FixedWidthExtractor.TrackByteOffset" }, offenders.ToArray());
+        // Contains, not Equal: on some target frameworks the inherited MaximumItemCount setter is itself
+        // [Obsolete], so the first member may be reported too.
+        Assert.Contains("FixedWidthExtractor.TrackByteOffset", offenders);
     }
 
 
