@@ -38,7 +38,8 @@ public sealed class EtlPipelineFixedWidthExtensionsTests : IDisposable
         }
         catch (IOException)
         {
-            // Best-effort cleanup; a leaked handle would surface as its own test failure.
+            // Best-effort cleanup only: an IOException here is swallowed, so this does not detect a
+            // leaked handle. The *_release_their_file_handles_* tests check that with an exclusive open.
         }
     }
 
@@ -335,17 +336,15 @@ public sealed class EtlPipelineFixedWidthExtensionsTests : IDisposable
             .FixedWidthLoader<PersonRecord>(target)
             .RunAsync();
 
-        // A locked file would throw IOException here.
-        File.Delete(source);
-        File.Delete(target);
-
-        Assert.False(File.Exists(source));
-        Assert.False(File.Exists(target));
+        // An exclusive open throws IOException on every OS while a handle is still open
+        // (File.Delete alone succeeds on an open file on Linux and macOS).
+        AssertNoOpenHandle(source);
+        AssertNoOpenHandle(target);
     }
 
 
     [Fact]
-    public async Task Path_based_source_releases_its_file_handle_after_a_faulted_run()
+    public async Task Path_based_source_and_sink_release_their_file_handles_after_a_faulted_run()
     {
         var source = WriteTempFile("fault.txt", Content(("Alice", "Smith", 30)));
         var target = Path.Combine(_tempDir, "fault-out.txt");
@@ -359,9 +358,17 @@ public sealed class EtlPipelineFixedWidthExtensionsTests : IDisposable
 
         await Assert.ThrowsAsync<InvalidOperationException>(() => run);
 
-        // The reader must have been disposed even though the pipeline threw.
-        File.Delete(source);
-        Assert.False(File.Exists(source));
+        // The reader and the eagerly opened writer must both be disposed even though the pipeline threw.
+        AssertNoOpenHandle(source);
+        AssertNoOpenHandle(target);
+    }
+
+
+    private static void AssertNoOpenHandle(string path)
+    {
+        using var exclusive = new FileStream(path, FileMode.Open, FileAccess.ReadWrite, FileShare.None);
+
+        Assert.True(exclusive.CanWrite);
     }
 
 
