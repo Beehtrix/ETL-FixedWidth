@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797143864373,
+  "lastUpdate": 1797748217243,
   "repoUrl": "https://github.com/Chris-Wolfgang/ETL-FixedWidth",
   "entries": {
     "Mutation score": [
@@ -269,6 +269,33 @@ window.BENCHMARK_DATA = {
           {
             "name": "Mutation score (tests/Wolfgang.Etl.FixedWidth.Tests.Unit)",
             "value": 75.68,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Chris Wolfgang",
+            "username": "Chris-Wolfgang",
+            "email": "210299580+Chris-Wolfgang@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "d7352f729c5b767f2709516ff9ea80234f24532a",
+          "message": "test: compare the binary loader options defaults with LoaderOptions (#862)\n\nDefaults_match_the_base_records checked FixedWidthBinaryLoaderOptions'\nReportingInterval, MaximumItemCount and SkipItemCount against\nExtractorOptions. The two base records happen to agree today, so the test\npassed for the wrong reason; the loader record now gets its own asserts\nagainst LoaderOptions.\n\nCloses #803\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-20T01:17:36Z",
+          "url": "https://github.com/Chris-Wolfgang/ETL-FixedWidth/commit/d7352f729c5b767f2709516ff9ea80234f24532a"
+        },
+        "date": 1797748212481,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "Mutation score (tests/Wolfgang.Etl.FixedWidth.Tests.Unit)",
+            "value": 75.9,
             "unit": "%"
           }
         ]
